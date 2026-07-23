@@ -1,4 +1,6 @@
 import "./contact.css";
+import { useRef } from "react";
+import emailjs from "@emailjs/browser";
 
 import {
   FaEnvelope,
@@ -9,23 +11,42 @@ import {
 } from "react-icons/fa";
 
 function Contact() {
+  const form = useRef();
+
+  const sendEmail = (e) => {
+    e.preventDefault();
+
+    emailjs
+      .sendForm(
+        "service_4ic273p",
+        "template_3xnl2kd",
+        form.current,
+        "kmVF8wue3DGEwEAll"
+      )
+      .then(() => {
+        alert("✅ Message sent successfully!");
+        form.current.reset();
+      })
+      .catch((error) => {
+        console.error(error);
+        alert("❌ Failed to send message.");
+      });
+  };
+
   return (
     <section id="contact" className="contact">
-
       <div className="section-title">
         <h2>Contact Me</h2>
-        <p>Let's connect and build something amazing together.</p>
+        <p>Have a project or opportunity? Let's connect.</p>
       </div>
 
       <div className="contact-container">
-
         <div className="contact-info">
-
           <div className="info-box">
             <FaEnvelope />
             <div>
               <h3>Email</h3>
-              <p>guyoboru414@gmail.com</p>
+              <p>guyoboruhalake1@gmail.com</p>
             </div>
           </div>
 
@@ -46,9 +67,8 @@ function Contact() {
           </div>
 
           <div className="social-links">
-
             <a
-              href="https://github.com/YOUR_GITHUB"
+              href="https://github.com/Guyo-Boru"
               target="_blank"
               rel="noreferrer"
             >
@@ -56,47 +76,53 @@ function Contact() {
             </a>
 
             <a
-              href="https://linkedin.com/in/YOUR_LINKEDIN"
+              href="https://www.linkedin.com/in/guyo-boru"
               target="_blank"
               rel="noreferrer"
             >
               <FaLinkedin />
             </a>
-
           </div>
-
         </div>
 
-        <form className="contact-form">
-
+        <form
+          ref={form}
+          onSubmit={sendEmail}
+          className="contact-form"
+        >
           <input
             type="text"
+            name="from_name"
             placeholder="Your Name"
+            required
           />
 
           <input
             type="email"
+            name="from_email"
             placeholder="Your Email"
+            required
           />
 
           <input
             type="text"
+            name="subject"
             placeholder="Subject"
+            required
           />
 
           <textarea
+            name="message"
             rows="6"
             placeholder="Your Message"
+            required
           ></textarea>
 
           <button type="submit">
             Send Message
           </button>
-
         </form>
-
       </div>
-
     </section>
   );
 }
