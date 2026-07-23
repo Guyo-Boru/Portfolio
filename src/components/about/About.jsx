@@ -17,7 +17,7 @@ function About() {
           <h3>Who am I?</h3>
 
           <p>
-            I'm <strong>Guyo Boru</strong>, a Software Engineering student
+            I'm <strong>Guyo Boru</strong>, a Information System student
             passionate about designing and developing modern web
             applications. I enjoy solving real-world problems through
             clean, efficient, and scalable software solutions.
