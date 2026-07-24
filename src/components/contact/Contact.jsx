@@ -34,7 +34,11 @@ function Contact() {
   };
 
   return (
-    <section id="contact" className="contact">
+    <section
+  id="contact"
+  className="contact"
+  data-aos="fade-left"
+>
       <div className="section-title">
         <h2>Contact Me</h2>
         <p>Have a project or opportunity? Let's connect.</p>

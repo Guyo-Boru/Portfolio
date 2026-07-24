@@ -10,7 +10,11 @@ import {
 
 function Hero() {
   return (
-    <section id="home" className="hero">
+    <section
+  id="home"
+  className="hero"
+  data-aos="fade-up"
+>
 
       <div className="hero-content">
 
@@ -21,7 +25,7 @@ function Hero() {
         <h2>Java & React Full Stack Developer</h2>
 
         <p className="description">
-          Passionate Software Engineering student focused on
+          Passionate Information System student focused on
           building scalable web applications using Java,
           Spring Boot, React, PostgreSQL, Docker, and modern
           web technologies.

@@ -3,7 +3,11 @@ import { FaUserGraduate, FaBriefcase } from "react-icons/fa";
 
 function About() {
   return (
-    <section id="about" className="about">
+    <section
+  id="home"
+  className="hero"
+  data-aos="fade-up"
+>
 
       <div className="section-title">
         <h2>About Me</h2>
@@ -69,5 +73,6 @@ function About() {
     </section>
   );
 }
+
 
 export default About;
