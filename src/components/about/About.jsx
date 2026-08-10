@@ -4,8 +4,8 @@ import { FaUserGraduate, FaBriefcase } from "react-icons/fa";
 function About() {
   return (
     <section
-  id="home"
-  className="hero"
+  id="about"
+  className="about"
   data-aos="fade-up"
 >
 
